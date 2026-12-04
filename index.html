@@ -372,14 +372,44 @@
       left: -10.5px;
     }
 
-    /* 今日國曆與農曆文字 */
+    /* 今日國曆、時間與農曆醒目顯示區塊 */
     #lunar-date {
-      margin-top: 20px;
-      padding: 0 12px;
-      font-size: 1.3rem;
+      max-width: 680px;
+      margin: 20px auto;
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(26, 79, 214, 0.16);
+      text-align: center;
+    }
+
+    .solar-datetime-line {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: 0.6px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .solar-time-highlight {
+      color: #1a4fd6;
+      margin: 0 4px;
+    }
+
+    .lunar-detail-line {
+      margin-top: 6px;
+      font-size: 1.22rem;
+      font-weight: 600;
       color: #333;
-      font-weight: bold;
-      text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.6);
+      letter-spacing: 0.8px;
+      line-height: 1.4;
+    }
+
+    .lunar-special-tag {
+      color: #d90000;
+      font-weight: 700;
     }
 
     /* 通用卡片樣式（月曆 / WHOIS / 筆順動畫 / 文字放大器） */
@@ -1026,10 +1056,20 @@
     @media (max-width: 480px) {
       .site-header,
       #quick-links,
+      #lunar-date,
       .portal-card,
       .site-footer {
         margin-left: 10px;
         margin-right: 10px;
+      }
+      #lunar-date {
+        padding: 13px 12px;
+      }
+      .solar-datetime-line {
+        font-size: 1.18rem;
+      }
+      .lunar-detail-line {
+        font-size: 1.02rem;
       }
       .site-header {
         font-size: 1.2rem;
@@ -1186,7 +1226,7 @@
                 <path d="M5 21V7l7-4 7 4v14"/>
                 <path d="M9 21v-6h6v6"/>
               </svg>
-              <span>永援</span>
+              <span>永援分校</span>
             </a>
           </li>
           <li class="ql-item">
@@ -1197,7 +1237,7 @@
                 <line x1="9" y1="7" x2="15" y2="7"/>
                 <line x1="9" y1="11" x2="15" y2="11"/>
               </svg>
-              <span>啟思中國語文網</span>
+              <span>小學字詞表</span>
             </a>
           </li>
           <li class="ql-item">
@@ -1209,6 +1249,19 @@
                 <rect x="14" y="14" width="7" height="7" rx="1"/>
               </svg>
               <span>Piskel</span>
+            </a>
+          </li>
+          <li class="ql-item">
+            <a href="https://translate.google.com.tw/" target="_blank" rel="noopener noreferrer">
+              <svg class="stroke-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 8l6 6"/>
+                <path d="M4 14l6-6 2-3"/>
+                <path d="M2 5h12"/>
+                <path d="M7 2h1"/>
+                <path d="M22 22l-5-10-5 10"/>
+                <path d="M14 18h6"/>
+              </svg>
+              <span>Google 翻譯</span>
             </a>
           </li>
         </ul>
@@ -1360,8 +1413,11 @@
     <div id="second" class="hand"></div>
   </time>
 
-  <!-- 顯示今日國曆與農曆 -->
-  <div id="lunar-date"></div>
+  <!-- 顯示今日國曆、數位時間、星期與農曆（兩行醒目排版） -->
+  <div id="lunar-date" aria-live="polite">
+    <div id="solar-datetime-line" class="solar-datetime-line"></div>
+    <div id="lunar-detail-line" class="lunar-detail-line"></div>
+  </div>
 
   <!-- 月曆顯示區塊 -->
   <div id="calendar-container" class="portal-card"></div>
@@ -1558,10 +1614,37 @@
         return result;
       }
 
+      // 補零格式化函數
+      function padZero(num) {
+        return num < 10 ? "0" + num : String(num);
+      }
+
+      var solarDatetimeLineEl = document.getElementById("solar-datetime-line");
+      var lunarDetailLineEl = document.getElementById("lunar-detail-line");
+
+      // 更新第一行：國曆日期 + 數字時間 + 星期（例如：2026年12月5日 12:35:00 星期六）
+      function updateSolarDateTime() {
+        var now = new Date();
+        var solarYear = now.getFullYear();
+        var solarMonth = now.getMonth() + 1;
+        var solarDate = now.getDate();
+        var timeStr = padZero(now.getHours()) + ":" + padZero(now.getMinutes()) + ":" + padZero(now.getSeconds());
+        var weekdays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+        var weekdayStr = weekdays[now.getDay()];
+
+        solarDatetimeLineEl.innerHTML =
+          solarYear + "年" + solarMonth + "月" + solarDate + "日 " +
+          '<span class="solar-time-highlight">' + timeStr + "</span> " +
+          weekdayStr;
+      }
+
+      updateSolarDateTime();
+      setInterval(updateSolarDateTime, 1000);
+
       // 渲染農曆與月曆
       var startNow = new Date();
       if (typeof Lunar === "undefined") {
-        lunarDateEl.textContent = "無法載入農曆資料，請確認網路連線後重新整理頁面。";
+        lunarDetailLineEl.textContent = "無法載入農曆資料，請確認網路連線後重新整理頁面。";
       } else {
         var viewYear = startNow.getFullYear();
         var viewMonth = startNow.getMonth() + 1;
@@ -1674,15 +1757,16 @@
           var festivals = lunar.getFestivals();
           var festival = festivals.length > 0 ? festivals[0] : "";
 
-          var text = solarYear + "年" + solarMonth + "月" + solarDate + "日 (" + ganZhiYear + "年-生肖" + animal + ") " + lunarMonth + "月" + lunarDay;
+          var lunarLineText = toTraditional(ganZhiYear + "年 (" + animal + ") " + lunarMonth + "月" + lunarDay);
+          var specialTag = "";
 
           if (term) {
-            text += " 【" + term + "】";
+            specialTag = ' <span class="lunar-special-tag">【' + toTraditional(term) + '】</span>';
           } else if (festival) {
-            text += " 【" + festival + "】";
+            specialTag = ' <span class="lunar-special-tag">【' + toTraditional(festival) + '】</span>';
           }
 
-          lunarDateEl.textContent = toTraditional(text);
+          lunarDetailLineEl.innerHTML = lunarLineText + specialTag;
 
           var currentDateKey = solarYear + "-" + solarMonth + "-" + solarDate;
           if (currentDateKey !== lastRenderedDateKey) {
