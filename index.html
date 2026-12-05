@@ -905,6 +905,223 @@
     }
 
     /* ==========================================
+       內嵌即時翻譯 (Real-Time Translator)
+       ========================================== */
+    #translate-container {
+      padding: 18px 24px;
+      text-align: left;
+    }
+
+    .trans-lang-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .trans-select {
+      flex: 1 1 135px;
+      min-width: 125px;
+      padding: 7px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: #222;
+      background: #fff;
+      border: 1px solid #c5c5c5;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .trans-select:focus {
+      border-color: #1a4fd6;
+      box-shadow: 0 0 0 2px rgba(26, 79, 214, 0.14);
+    }
+
+    .trans-swap-btn {
+      padding: 6px 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1a4fd6;
+      background: #eef4ff;
+      border: 1px solid #b8cdfa;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.2;
+    }
+
+    .trans-swap-btn:hover {
+      background: #1a4fd6;
+      color: #fff;
+      border-color: #1a4fd6;
+    }
+
+    .trans-detected-badge {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1a4fd6;
+      background: rgba(26, 79, 214, 0.09);
+      border: 1px solid rgba(26, 79, 214, 0.22);
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
+
+    .trans-detected-badge.visible {
+      display: inline-block;
+    }
+
+    .trans-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 579px) {
+      .trans-boxes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .trans-panel {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .trans-panel:focus-within {
+      border-color: #1a4fd6;
+      box-shadow: 0 0 0 3px rgba(26, 79, 214, 0.14);
+    }
+
+    .trans-output-panel {
+      background: #f8faff;
+      border-color: #c8d6f0;
+    }
+
+    #trans-source-input {
+      width: 100%;
+      min-height: 112px;
+      padding: 11px 13px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      background: transparent;
+      font-size: 1.05rem;
+      font-family: inherit;
+      line-height: 1.5;
+      color: #111;
+    }
+
+    .trans-output-area {
+      flex: 1;
+      min-height: 112px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    #trans-target-output {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: #111;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    #trans-romanization {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      color: #556;
+      font-style: italic;
+      line-height: 1.4;
+      display: none;
+    }
+
+    #trans-placeholder {
+      font-size: 0.92rem;
+      color: #888;
+      user-select: none;
+    }
+
+    .trans-panel-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.025);
+      border-top: 1px solid #e6e8ee;
+    }
+
+    .trans-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .trans-tool-btn {
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #333;
+      background: #fff;
+      border: 1px solid #c8cdd8;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+
+    .trans-tool-btn:hover {
+      border-color: #1a4fd6;
+      color: #1a4fd6;
+      background: #eef4ff;
+    }
+
+    .trans-tool-btn.speaking,
+    .trans-tool-btn.copied {
+      background: #1a4fd6;
+      border-color: #1a4fd6;
+      color: #fff;
+    }
+
+    .trans-char-count {
+      font-size: 0.75rem;
+      color: #777;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .trans-footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    #trans-status-text {
+      font-size: 0.8rem;
+      color: #555;
+    }
+
+    /* ==========================================
        內嵌文字放大器 (Text Enlarger)
        ========================================== */
     #enlarger-container {
@@ -1452,6 +1669,80 @@
       </div>
     </div>
   </div>
+
+  <!-- 內嵌即時翻譯 (Real-Time Translator - 預設摺疊) -->
+  <section id="translate-container" class="portal-card collapsible-card" aria-label="即時翻譯">
+    <div class="card-header-bar" data-toggle-card="translate-container">
+      <span>即時翻譯 (Google Translate)</span>
+      <div class="header-right-actions">
+        <div class="control-group header-controls">
+          <span id="trans-detected-badge" class="trans-detected-badge"></span>
+        </div>
+        <button type="button" class="collapse-toggle-btn" data-target="translate-container" aria-expanded="false">展開 ▼</button>
+      </div>
+    </div>
+
+    <div class="collapsible-body">
+      <div class="trans-lang-bar">
+        <select id="trans-source-lang" class="trans-select" aria-label="來源語言">
+          <option value="auto" selected>自動偵測語言</option>
+          <option value="zh-TW">繁體中文</option>
+          <option value="zh-CN">簡體中文</option>
+          <option value="en">英文 (English)</option>
+          <option value="ja">日文 (日本語)</option>
+          <option value="pt">葡萄牙文 (Português)</option>
+        </select>
+
+        <button type="button" id="trans-swap-btn" class="trans-swap-btn" title="互換來源與目標語言">⇄</button>
+
+        <select id="trans-target-lang" class="trans-select" aria-label="目標語言">
+          <option value="zh-TW" selected>繁體中文</option>
+          <option value="en">英文 (English)</option>
+          <option value="ja">日文 (日本語)</option>
+          <option value="pt">葡萄牙文 (Português)</option>
+          <option value="zh-CN">簡體中文</option>
+        </select>
+      </div>
+
+      <div class="trans-boxes">
+        <!-- 原文輸入區 -->
+        <div class="trans-panel">
+          <textarea id="trans-source-input" maxlength="2000" placeholder="輸入要翻譯的文字（支援自動偵測中、英、日、葡文）..."></textarea>
+          <div class="trans-panel-bar">
+            <div class="trans-bar-group">
+              <button type="button" id="trans-speak-src" class="trans-tool-btn" title="語音朗讀原文">🔊 朗讀原文</button>
+              <span id="trans-char-count" class="trans-char-count">0 / 2000</span>
+            </div>
+            <button type="button" id="trans-clear-btn" class="trans-tool-btn">清除</button>
+          </div>
+        </div>
+
+        <!-- 譯文輸出區 -->
+        <div class="trans-panel trans-output-panel">
+          <div class="trans-output-area">
+            <span id="trans-placeholder">即時翻譯結果將顯示於此處</span>
+            <p id="trans-target-output" style="display: none;"></p>
+            <div id="trans-romanization"></div>
+          </div>
+          <div class="trans-panel-bar">
+            <div class="trans-bar-group">
+              <button type="button" id="trans-speak-dst" class="trans-tool-btn" title="語音朗讀譯文">🔊 朗讀譯文</button>
+              <button type="button" id="trans-copy-btn" class="trans-tool-btn" title="一鍵複製譯文">📋 複製譯文</button>
+            </div>
+            <div class="trans-bar-group">
+              <button type="button" id="trans-to-stroke-btn" class="trans-tool-btn" title="將中文字傳送至筆順動畫查詢">筆順</button>
+              <button type="button" id="trans-to-enlarger-btn" class="trans-tool-btn" title="將譯文傳送至文字放大器">放大</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trans-footer-bar">
+        <span id="trans-status-text">輸入文字後自動即時翻譯（支援中、英、日、葡互譯）</span>
+        <button type="button" id="trans-now-btn" class="btn-primary">立即翻譯</button>
+      </div>
+    </div>
+  </section>
 
   <!-- 內嵌中文字筆順動畫 (Chinese Stroke Order Animator - 預設摺疊) -->
   <section id="stroke-container" class="portal-card collapsible-card" aria-label="中文字筆順動畫">
@@ -2491,6 +2782,461 @@
       fullscreenOverlay.addEventListener("click", function (e) {
         if (e.target === fullscreenOverlay) {
           fullscreenOverlay.classList.remove("open");
+        }
+      });
+
+      // ==========================================
+      // 內嵌即時翻譯 (Real-Time Translator) 模組
+      // ==========================================
+      var transSourceLang = document.getElementById("trans-source-lang");
+      var transTargetLang = document.getElementById("trans-target-lang");
+      var transSwapBtn = document.getElementById("trans-swap-btn");
+      var transDetectedBadge = document.getElementById("trans-detected-badge");
+      var transSourceInput = document.getElementById("trans-source-input");
+      var transCharCount = document.getElementById("trans-char-count");
+      var transClearBtn = document.getElementById("trans-clear-btn");
+      var transPlaceholder = document.getElementById("trans-placeholder");
+      var transTargetOutput = document.getElementById("trans-target-output");
+      var transRomanization = document.getElementById("trans-romanization");
+      var transSpeakSrcBtn = document.getElementById("trans-speak-src");
+      var transSpeakDstBtn = document.getElementById("trans-speak-dst");
+      var transCopyBtn = document.getElementById("trans-copy-btn");
+      var transToStrokeBtn = document.getElementById("trans-to-stroke-btn");
+      var transToEnlargerBtn = document.getElementById("trans-to-enlarger-btn");
+      var transStatusText = document.getElementById("trans-status-text");
+      var transNowBtn = document.getElementById("trans-now-btn");
+
+      var transDebounceTimer = null;
+      var transRequestSeq = 0;
+      var lastDetectedLangCode = "";
+      var userLockedTargetLang = false;
+
+      var langDisplayNames = {
+        "zh-TW": "繁體中文",
+        "zh-CN": "簡體中文",
+        "zh": "中文",
+        "en": "英文",
+        "ja": "日文",
+        "pt": "葡萄牙文",
+        "pt-PT": "葡萄牙文",
+        "pt-BR": "葡萄牙文"
+      };
+
+      function getLangDisplayName(code) {
+        if (!code) return "";
+        if (langDisplayNames[code]) return langDisplayNames[code];
+        var base = code.split("-")[0].toLowerCase();
+        return langDisplayNames[base] || code.toUpperCase();
+      }
+
+      // 本地快速文字腳本語言偵測（用於自動切換目標語言與備援 API）
+      function detectLocalScriptLang(text) {
+        if (!text) return "en";
+        // 日文平假名或片假名
+        if (/[\u3040-\u309F\u30A0-\u30FF]/.test(text)) {
+          return "ja";
+        }
+        // 中日韓統一表意文字（無假名時視為中文）
+        if (/[\u4E00-\u9FFF\u3400-\u4DBF]/.test(text)) {
+          return "zh-TW";
+        }
+        // 葡萄牙文特有重音符號或常見詞彙
+        if (/[ãõçáéíóúâêôàüÃÕÇÁÉÍÓÚÂÊÔÀÜ]/.test(text) ||
+            /\b(não|obrigado|obrigada|bom dia|boa tarde|boa noite|por favor|você|está|estão|para|uma|com|muito)\b/i.test(text)) {
+          return "pt";
+        }
+        return "en";
+      }
+
+      function normalizeDetectedCode(code) {
+        if (!code) return "";
+        var lower = code.toLowerCase();
+        if (lower === "zh-cn" || lower === "zh") return "zh-CN";
+        if (lower === "zh-tw" || lower === "zh-hk") return "zh-TW";
+        if (lower.indexOf("pt") === 0) return "pt";
+        if (lower.indexOf("ja") === 0) return "ja";
+        if (lower.indexOf("en") === 0) return "en";
+        return code;
+      }
+
+      function showTranslatedResult(translatedText, romanText, detectedCode, providerName) {
+        transPlaceholder.style.display = "none";
+        transTargetOutput.style.display = "block";
+        transTargetOutput.textContent = translatedText;
+
+        if (romanText && romanText.trim() && romanText.trim() !== translatedText.trim()) {
+          transRomanization.textContent = romanText.trim();
+          transRomanization.style.display = "block";
+        } else {
+          transRomanization.textContent = "";
+          transRomanization.style.display = "none";
+        }
+
+        if (transSourceLang.value === "auto" && detectedCode) {
+          lastDetectedLangCode = normalizeDetectedCode(detectedCode);
+          transDetectedBadge.textContent = "偵測到：" + getLangDisplayName(lastDetectedLangCode);
+          transDetectedBadge.classList.add("visible");
+        } else {
+          transDetectedBadge.classList.remove("visible");
+        }
+
+        transStatusText.textContent = providerName || "翻譯完成";
+      }
+
+      function clearTranslationOutput(statusMsg) {
+        transTargetOutput.style.display = "none";
+        transTargetOutput.textContent = "";
+        transRomanization.style.display = "none";
+        transRomanization.textContent = "";
+        transPlaceholder.style.display = "inline";
+        transDetectedBadge.classList.remove("visible");
+        lastDetectedLangCode = "";
+        transStatusText.textContent = statusMsg || "輸入文字後自動即時翻譯（支援中、英、日、葡互譯）";
+      }
+
+      // 呼叫 Google 翻譯公開介面
+      function fetchGoogleTranslate(text, sl, tl) {
+        var url = "https://translate.googleapis.com/translate_a/single?client=gtx" +
+                  "&sl=" + encodeURIComponent(sl) +
+                  "&tl=" + encodeURIComponent(tl) +
+                  "&dt=t&dt=rm&q=" + encodeURIComponent(text);
+
+        return fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error("Google Translate HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!Array.isArray(data) || !Array.isArray(data[0])) {
+              throw new Error("Invalid Google Translate payload");
+            }
+            var translatedParts = [];
+            var romanParts = [];
+            for (var i = 0; i < data[0].length; i++) {
+              var seg = data[0][i];
+              if (seg && typeof seg[0] === "string") {
+                translatedParts.push(seg[0]);
+              }
+              if (seg && typeof seg[2] === "string" && seg[2].trim()) {
+                romanParts.push(seg[2]);
+              }
+            }
+            var finalStr = translatedParts.join("");
+            if (!finalStr) throw new Error("Empty translation");
+            var detected = typeof data[2] === "string" ? data[2] : "";
+            return {
+              text: finalStr,
+              roman: romanParts.join(" "),
+              detected: detected,
+              provider: "已透過 Google 翻譯即時轉換"
+            };
+          });
+      }
+
+      // 備援線路：MyMemory 免費翻譯介面
+      function fetchMyMemoryFallback(text, sl, tl) {
+        var effectiveSl = sl === "auto" ? detectLocalScriptLang(text) : sl;
+        if (effectiveSl === tl) {
+          tl = effectiveSl.indexOf("zh") === 0 ? "en" : "zh-TW";
+        }
+        var url = "https://api.mymemory.translated.net/get?q=" +
+                  encodeURIComponent(text) +
+                  "&langpair=" + encodeURIComponent(effectiveSl + "|" + tl);
+
+        return fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error("MyMemory HTTP " + res.status);
+            return res.json();
+          })
+          .then(function (json) {
+            var translated = json && json.responseData && json.responseData.translatedText;
+            if (!translated) throw new Error("MyMemory empty");
+            return {
+              text: translated,
+              roman: "",
+              detected: effectiveSl,
+              provider: "已透過備援翻譯線路轉換"
+            };
+          });
+      }
+
+      function executeTranslation() {
+        var rawText = transSourceInput.value;
+        var trimmed = rawText.trim();
+        if (!trimmed) {
+          clearTranslationOutput();
+          return;
+        }
+
+        var sl = transSourceLang.value;
+        var tl = transTargetLang.value;
+
+        // 自動偵測模式下，若未手動鎖定目標語言，自動在繁體中文與英文之間智慧切換
+        if (sl === "auto" && !userLockedTargetLang) {
+          var guessed = detectLocalScriptLang(trimmed);
+          var guessedBase = guessed.split("-")[0];
+          var targetBase = tl.split("-")[0];
+          if (guessedBase === targetBase) {
+            tl = guessedBase === "zh" ? "en" : "zh-TW";
+            transTargetLang.value = tl;
+          }
+        } else if (sl !== "auto" && sl === tl) {
+          tl = sl.indexOf("zh") === 0 ? "en" : "zh-TW";
+          transTargetLang.value = tl;
+        }
+
+        var currentSeq = ++transRequestSeq;
+        transStatusText.textContent = "翻譯中...";
+
+        fetchGoogleTranslate(rawText, sl, tl)
+          .catch(function () {
+            return fetchMyMemoryFallback(rawText, sl, tl);
+          })
+          .then(function (result) {
+            if (currentSeq !== transRequestSeq) return;
+            var outputTextVal = result.text;
+            if (tl === "zh-TW") {
+              outputTextVal = toTraditional(outputTextVal);
+            }
+            showTranslatedResult(outputTextVal, result.roman, result.detected, result.provider);
+          })
+          .catch(function () {
+            if (currentSeq !== transRequestSeq) return;
+            transPlaceholder.style.display = "none";
+            transTargetOutput.style.display = "block";
+            transTargetOutput.textContent = "翻譯連線暫時失敗，請確認網路狀態後點擊「立即翻譯」重試。";
+            transRomanization.style.display = "none";
+            transStatusText.textContent = "翻譯失敗";
+          });
+      }
+
+      transSourceInput.addEventListener("input", function () {
+        transCharCount.textContent = transSourceInput.value.length + " / 2000";
+        clearTimeout(transDebounceTimer);
+        if (!transSourceInput.value.trim()) {
+          transRequestSeq++;
+          clearTranslationOutput();
+          return;
+        }
+        transDebounceTimer = setTimeout(executeTranslation, 450);
+      });
+
+      transSourceInput.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          clearTimeout(transDebounceTimer);
+          executeTranslation();
+        }
+      });
+
+      transNowBtn.addEventListener("click", function () {
+        clearTimeout(transDebounceTimer);
+        executeTranslation();
+      });
+
+      transSourceLang.addEventListener("change", function () {
+        if (transSourceLang.value !== "auto") {
+          transDetectedBadge.classList.remove("visible");
+        }
+        if (transSourceInput.value.trim()) {
+          executeTranslation();
+        }
+      });
+
+      transTargetLang.addEventListener("change", function () {
+        userLockedTargetLang = true;
+        if (transSourceInput.value.trim()) {
+          executeTranslation();
+        }
+      });
+
+      // 互換語言與文字
+      transSwapBtn.addEventListener("click", function () {
+        var oldSource = transSourceLang.value;
+        var oldTarget = transTargetLang.value;
+        var resolvedSource = oldSource === "auto"
+          ? (lastDetectedLangCode || detectLocalScriptLang(transSourceInput.value))
+          : oldSource;
+
+        // 確保來源語言選項存在
+        var validSourceOptions = ["zh-TW", "zh-CN", "en", "ja", "pt"];
+        if (validSourceOptions.indexOf(oldTarget) !== -1) {
+          transSourceLang.value = oldTarget;
+        } else {
+          transSourceLang.value = "auto";
+        }
+
+        if (validSourceOptions.indexOf(resolvedSource) !== -1 && resolvedSource !== transSourceLang.value) {
+          transTargetLang.value = resolvedSource;
+        } else {
+          transTargetLang.value = transSourceLang.value.indexOf("zh") === 0 ? "en" : "zh-TW";
+        }
+
+        userLockedTargetLang = true;
+        transDetectedBadge.classList.remove("visible");
+
+        var currentTranslated = transTargetOutput.style.display !== "none" ? transTargetOutput.textContent.trim() : "";
+        if (currentTranslated) {
+          transSourceInput.value = currentTranslated;
+          transCharCount.textContent = transSourceInput.value.length + " / 2000";
+          executeTranslation();
+        } else if (transSourceInput.value.trim()) {
+          executeTranslation();
+        }
+      });
+
+      transClearBtn.addEventListener("click", function () {
+        transRequestSeq++;
+        clearTimeout(transDebounceTimer);
+        transSourceInput.value = "";
+        transCharCount.textContent = "0 / 2000";
+        userLockedTargetLang = false;
+        if (window.speechSynthesis) {
+          window.speechSynthesis.cancel();
+        }
+        clearTranslationOutput();
+        transSourceInput.focus();
+      });
+
+      // 語音朗讀功能（Web Speech API）
+      function mapLangToSpeechTag(langCode) {
+        if (!langCode) return "zh-HK";
+        var lower = langCode.toLowerCase();
+        if (lower === "zh-tw" || lower === "zh-hk") return "zh-HK";
+        if (lower === "zh-cn" || lower === "zh") return "zh-CN";
+        if (lower.indexOf("en") === 0) return "en-US";
+        if (lower.indexOf("ja") === 0) return "ja-JP";
+        if (lower.indexOf("pt") === 0) return "pt-PT";
+        return langCode;
+      }
+
+      function speakTextWithButton(text, langCode, btnEl, defaultLabel) {
+        if (!text || !text.trim()) return;
+        if (!("speechSynthesis" in window)) {
+          transStatusText.textContent = "目前瀏覽器不支援語音朗讀功能";
+          return;
+        }
+
+        var wasSpeakingThis = btnEl.classList.contains("speaking");
+        window.speechSynthesis.cancel();
+        transSpeakSrcBtn.classList.remove("speaking");
+        transSpeakSrcBtn.textContent = "🔊 朗讀原文";
+        transSpeakDstBtn.classList.remove("speaking");
+        transSpeakDstBtn.textContent = "🔊 朗讀譯文";
+
+        if (wasSpeakingThis) return;
+
+        var utterance = new SpeechSynthesisUtterance(text.trim());
+        utterance.lang = mapLangToSpeechTag(langCode);
+        utterance.rate = 0.96;
+
+        utterance.onstart = function () {
+          btnEl.classList.add("speaking");
+          btnEl.textContent = "⏹ 停止朗讀";
+        };
+        utterance.onend = function () {
+          btnEl.classList.remove("speaking");
+          btnEl.textContent = defaultLabel;
+        };
+        utterance.onerror = function () {
+          btnEl.classList.remove("speaking");
+          btnEl.textContent = defaultLabel;
+        };
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      transSpeakSrcBtn.addEventListener("click", function () {
+        var text = transSourceInput.value;
+        if (!text.trim()) {
+          transSourceInput.focus();
+          return;
+        }
+        var lang = transSourceLang.value === "auto"
+          ? (lastDetectedLangCode || detectLocalScriptLang(text))
+          : transSourceLang.value;
+        speakTextWithButton(text, lang, transSpeakSrcBtn, "🔊 朗讀原文");
+      });
+
+      transSpeakDstBtn.addEventListener("click", function () {
+        var text = transTargetOutput.style.display !== "none" ? transTargetOutput.textContent : "";
+        if (!text.trim()) return;
+        speakTextWithButton(text, transTargetLang.value, transSpeakDstBtn, "🔊 朗讀譯文");
+      });
+
+      // 一鍵複製譯文（含本地 file:// 備援）
+      function copyTextToClipboard(text, onSuccess) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+            fallbackExecCopy(text, onSuccess);
+          });
+        } else {
+          fallbackExecCopy(text, onSuccess);
+        }
+      }
+
+      function fallbackExecCopy(text, onSuccess) {
+        var tempArea = document.createElement("textarea");
+        tempArea.value = text;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          if (document.execCommand("copy")) {
+            onSuccess();
+          }
+        } catch (err) {}
+        document.body.removeChild(tempArea);
+      }
+
+      transCopyBtn.addEventListener("click", function () {
+        var text = transTargetOutput.style.display !== "none" ? transTargetOutput.textContent.trim() : "";
+        if (!text) return;
+        copyTextToClipboard(text, function () {
+          transCopyBtn.classList.add("copied");
+          transCopyBtn.textContent = "已複製 ✓";
+          setTimeout(function () {
+            transCopyBtn.classList.remove("copied");
+            transCopyBtn.textContent = "📋 複製譯文";
+          }, 1300);
+        });
+      });
+
+      // 連動至中文字筆順動畫
+      transToStrokeBtn.addEventListener("click", function () {
+        var dstText = transTargetOutput.style.display !== "none" ? transTargetOutput.textContent.trim() : "";
+        var srcText = transSourceInput.value.trim();
+        var candidate = extractChineseChars(dstText).length > 0 ? dstText : srcText;
+        if (!candidate || extractChineseChars(candidate).length === 0) {
+          transStatusText.textContent = "目前原文或譯文中沒有中文字可查詢筆順";
+          return;
+        }
+        var strokeCard = document.getElementById("stroke-container");
+        if (strokeCard && !strokeCard.classList.contains("expanded")) {
+          toggleCollapsibleCard("stroke-container");
+        }
+        strokeInput.value = candidate.slice(0, 10);
+        buildStrokeStage();
+        if (strokeCard) {
+          strokeCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      // 連動至文字放大器
+      transToEnlargerBtn.addEventListener("click", function () {
+        var dstText = transTargetOutput.style.display !== "none" ? transTargetOutput.textContent.trim() : "";
+        var textToEnlarge = dstText || transSourceInput.value.trim();
+        if (!textToEnlarge) return;
+
+        var enlargerCard = document.getElementById("enlarger-container");
+        if (enlargerCard && !enlargerCard.classList.contains("expanded")) {
+          toggleCollapsibleCard("enlarger-container");
+        }
+        textInput.value = textToEnlarge;
+        renderEnlargedText();
+        if (enlargerCard) {
+          enlargerCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
         }
       });
 
